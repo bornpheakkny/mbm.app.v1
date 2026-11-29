@@ -4,6 +4,8 @@ Frontend for the Monthly Budget Management System.
 **Stack:** React 19 · TypeScript · Vite · React Router · Axios · Recharts · ESLint
 **Hosting:** Vercel · **API:** [mbm.api.v1](../mbm.api.v1) on Render
 
+**Documentation:** [docs/](docs/README.md) – overview, user guide, architecture, deployment and troubleshooting (developer reference included).
+
 ## Features
 
 - **Auth** — register / log in with JWT (stored in `localStorage`, sent as a Bearer token); protected routes; auto-logout on 401.
