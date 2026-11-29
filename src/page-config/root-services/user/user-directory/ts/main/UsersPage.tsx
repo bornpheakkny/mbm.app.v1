@@ -203,13 +203,13 @@ export function UsersPage() {
                         </div>
                       </td>
                       <td data-label="Role">
-                        <span className={`pheakkornyMbmPill ${u.role === 'ADMIN' ? 'pill--violet' : ''}`}>
+                        <span className={`pheakkornyMbmPill ${u.role === 'ADMIN' ? 'pheakkornyMbmPillViolet' : ''}`}>
                           {u.isRoot ? 'Root admin' : u.role === 'ADMIN' ? 'Admin' : 'User'}
                         </span>
                       </td>
                       <td data-label="Status">
                         <div className="pheakkornyMbmPillStack">
-                          <span className={`pheakkornyMbmPill ${u.active ? 'pill--success' : 'pill--danger'}`}>{u.active ? 'Active' : 'Disabled'}</span>
+                          <span className={`pheakkornyMbmPill ${u.active ? 'pheakkornyMbmPillSuccess' : 'pheakkornyMbmPillDanger'}`}>{u.active ? 'Active' : 'Disabled'}</span>
                           {!u.emailVerified && <span className="pheakkornyMbmPill pheakkornyMbmPillWarning">Unverified</span>}
                           {u.mfaMethod && (
                             <span className="pheakkornyMbmPill pheakkornyMbmPillPrimary" title="Two-step verification">

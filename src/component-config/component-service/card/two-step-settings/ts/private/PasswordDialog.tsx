@@ -55,7 +55,7 @@ export function PasswordDialog({
           <button type="button" className="pheakkornyMbmBtn pheakkornyMbmBtnSecondary" onClick={onClose}>
             Cancel
           </button>
-          <button className={`pheakkornyMbmBtn ${danger ? 'btn--danger' : 'btn--primary'}`} disabled={busy}>
+          <button className={`pheakkornyMbmBtn ${danger ? 'pheakkornyMbmBtnDanger' : 'pheakkornyMbmBtnPrimary'}`} disabled={busy}>
             {busy ? 'Please wait…' : action}
           </button>
         </ModalFooter>

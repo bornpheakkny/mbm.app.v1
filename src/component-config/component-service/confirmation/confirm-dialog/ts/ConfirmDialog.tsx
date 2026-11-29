@@ -34,7 +34,7 @@ export function ConfirmDialog({ options, onResult }: { options: ConfirmOptions; 
         <button type="button" className="pheakkornyMbmBtn pheakkornyMbmBtnSecondary" onClick={() => done(false)}>
           {options.cancelLabel ?? 'Cancel'}
         </button>
-        <button type="button" autoFocus className={`pheakkornyMbmBtn ${options.danger ? 'btn--danger' : 'btn--primary'}`} onClick={() => done(true)}>
+        <button type="button" autoFocus className={`pheakkornyMbmBtn ${options.danger ? 'pheakkornyMbmBtnDanger' : 'pheakkornyMbmBtnPrimary'}`} onClick={() => done(true)}>
           {options.confirmLabel ?? 'Confirm'}
         </button>
       </ModalFooter>

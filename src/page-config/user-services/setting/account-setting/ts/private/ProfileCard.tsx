@@ -6,17 +6,11 @@ import { CURRENCY_OPTIONS } from '@util/util-constant/UtilConstant';
 import { useAuth } from '@context/auth-provider/ts/AuthContext';
 import { authService, errorMessage } from '@api/ApiService';
 import { Select } from '@component/input/select-field/ts/Select';
-import { useConfirm } from '@context/confirm-provider/ts/ConfirmContext';
-import { PhoneModal } from '@page/user-services/setting/account-setting/ts/private/PhoneModal';
-import { useServerConfig } from '@util/util-hook/use-server-config/ts/useServerConfig';
 
 export function ProfileCard() {
   const { user, setUser } = useAuth();
-  const confirm = useConfirm();
   const [name, setName] = useState(user?.name ?? '');
   const [username, setUsername] = useState(user?.username ?? '');
-  const { sms } = useServerConfig(); // adding/changing a phone needs a text message
-  const [editingPhone, setEditingPhone] = useState(false);
   const [currency, setCurrency] = useState(user?.currency ?? 'USD');
   const [msg, setMsg] = useState<{ tone: 'error' | 'success'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -36,25 +30,6 @@ export function ProfileCard() {
       setBusy(false);
     }
   }
-
-  async function removePhone() {
-    const ok = await confirm({
-      title: 'Remove your phone number?',
-      message: "You won't be able to log in or reset your password with it any more. Your verified email stays.",
-      confirmLabel: 'Remove',
-      danger: true,
-    });
-    if (!ok) return;
-    setMsg(null);
-    try {
-      setUser(await authService.removePhone());
-      setMsg({ tone: 'success', text: 'Phone number removed.' });
-    } catch (err) {
-      setMsg({ tone: 'error', text: errorMessage(err) });
-    }
-  }
-
-  const canRemovePhone = Boolean(user?.phone && user.email && user.emailVerified);
 
   return (
     <section className="pheakkornyMbmCard">
@@ -91,13 +66,13 @@ export function ProfileCard() {
               onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s/g, ''))}
             />
           </span>
-          <span className="pheakkornyMbmFieldHint">You can log in with your username, email or phone.</span>
+          <span className="pheakkornyMbmFieldHint">You can log in with your username or email.</span>
         </label>
         <div className="pheakkornyMbmField">
           <span className="pheakkornyMbmFieldLabelRow">
             <span className="pheakkornyMbmFieldLabel">Email</span>
             {user?.email && (
-              <span className={`pheakkornyMbmPill ${user.emailVerified ? 'pill--success' : 'pill--warning'}`}>{user.emailVerified ? 'Verified' : 'Not verified'}</span>
+              <span className={`pheakkornyMbmPill ${user.emailVerified ? 'pheakkornyMbmPillSuccess' : 'pheakkornyMbmPillWarning'}`}>{user.emailVerified ? 'Verified' : 'Not verified'}</span>
             )}
           </span>
           <div className="pheakkornyMbmInputWithAction">
@@ -109,33 +84,6 @@ export function ProfileCard() {
           {user?.pendingEmail && (
             <span className="pheakkornyMbmFieldHint">
               Waiting for you to confirm <strong>{user.pendingEmail}</strong> — check that inbox.
-            </span>
-          )}
-        </div>
-        <div className="pheakkornyMbmField">
-          <span className="pheakkornyMbmFieldLabelRow">
-            <span className="pheakkornyMbmFieldLabel">Phone</span>
-            {user?.phone && <span className="pheakkornyMbmPill pheakkornyMbmPillSuccess">Verified</span>}
-          </span>
-          <div className="pheakkornyMbmInputWithAction">
-            <input value={user?.phone ?? ''} placeholder={sms ? 'No phone yet' : 'Not available yet'} disabled aria-label="Phone" />
-            {sms && (
-              <button type="button" className="pheakkornyMbmBtn pheakkornyMbmBtnSecondary" onClick={() => setEditingPhone(true)}>
-                {user?.phone ? 'Change' : 'Add'}
-              </button>
-            )}
-            {canRemovePhone && (
-              <button type="button" className="pheakkornyMbmBtn pheakkornyMbmBtnGhost" onClick={removePhone}>
-                Remove
-              </button>
-            )}
-          </div>
-          {sms && user?.pendingPhone && (
-            <span className="pheakkornyMbmFieldHint">
-              Waiting for the code sent to <strong>{user.pendingPhone}</strong>.{' '}
-              <button type="button" className="pheakkornyMbmLink" onClick={() => setEditingPhone(true)}>
-                Enter code
-              </button>
             </span>
           )}
         </div>
@@ -152,15 +100,6 @@ export function ProfileCard() {
           </button>
         </div>
       </form>
-      {editingPhone && (
-        <PhoneModal
-          onClose={() => setEditingPhone(false)}
-          onDone={(text) => {
-            setEditingPhone(false);
-            setMsg({ tone: 'success', text });
-          }}
-        />
-      )}
       {changingEmail && (
         <ChangeEmailModal
           onClose={() => setChangingEmail(false)}

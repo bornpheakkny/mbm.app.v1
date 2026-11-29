@@ -44,7 +44,7 @@ export function TwoStepSettings({ recoveryCodesLeft: justUsed }: { recoveryCodes
           </span>
           Two-step verification
         </h2>
-        <span className={`pheakkornyMbmPill ${method ? 'pill--success' : ''}`}>{method ? 'On' : 'Off'}</span>
+        <span className={`pheakkornyMbmPill ${method ? 'pheakkornyMbmPillSuccess' : ''}`}>{method ? 'On' : 'Off'}</span>
       </div>
 
       <div className="pheakkornyMbmForm">
@@ -79,7 +79,7 @@ export function TwoStepSettings({ recoveryCodesLeft: justUsed }: { recoveryCodes
                 <KeyRound size={18} />
                 <div>
                   <div className="pheakkornyMbmXsmall pheakkornyMbmMuted">Backup codes left</div>
-                  <div className={`pheakkornyMbmStrong ${left <= 3 ? 'neg' : ''}`}>{status.loading ? '…' : left} of 10</div>
+                  <div className={`pheakkornyMbmStrong ${left <= 3 ? 'pheakkornyMbmNeg' : ''}`}>{status.loading ? '…' : left} of 10</div>
                 </div>
               </div>
             </div>
